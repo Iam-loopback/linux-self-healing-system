@@ -1,26 +1,28 @@
 #!/bin/bash
 
-SERVICE="httpd"
+SERVICES=("httpd" "sshd")
 LOGFILE="/home/sasi/linux-self-healing-system/logs/heal.log"
 
-STATUS=$(systemctl is-active $SERVICE)
+for SERVICE in "${SERVICES[@]}"
 
-if [ "$STATUS" != "active" ]; then
-	echo "$(date) - $SERVICE is DOWN. Restarting..." >> $LOGFILE
+do
+	STATUS=$(systemctl is-active "$SERVICE")
 
-	systemctl restart $SERVICE
-
-	NEW_STATUS=$(systemctl is-active $SERVICE)
-	
-
-	if [ "$NEW_STATUS" == "active" ]; then
+	if [ "$STATUS" != "active" ]; then
 		
-		echo "$(date) - $SERVICE restarted successfully." >> $LOGFILE
-	else
-		echo "$(date) - Failed to restart $SERVICE." >> $LOGFILE
-fi
+		echo "$(date) -$SERVICE IS DOWN. Restarting..." >> "$LOGFILE"
 
-else
-	echo "$(date) - $SERVICE is running normally." >> $LOGFILE 
+		sudo systemctl restart "$SERVICE"
+
+		NEW_STATUS=$(systemctl is-active "$SERVICE")
+
+		if [ "$NEW_STATUS" = "active" ]; then
+
+			echo "$(date) - $SERVICE restarted successfully." >> "$LOGFILE"
+
+		else
+			echo "$(date) - Failed to restart $SERVICE." >> "$LOGFILE"
+			
 	fi
-				
+	fi
+done
