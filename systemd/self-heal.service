@@ -1,0 +1,12 @@
+
+[Unit]
+Description=Linux Self-Healing Service
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/sasi/linux-self-healing-system/scripts/self_heal.sh
+
+[Install]
+WantedBy=multi-user.target
+

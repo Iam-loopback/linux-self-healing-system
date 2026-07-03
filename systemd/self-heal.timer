@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Linux Self-Healing every minute
+
+[Timer]
+OneCalendar=*_*_* *:*:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+
