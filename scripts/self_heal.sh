@@ -2,7 +2,7 @@
 
 CONFIG_FILE="/home/sasi/linux-self-healing-system/config/services.conf"
 LOGFILE="/home/sasi/linux-self-healing-system/logs/heal.log"
-
+TELEGRAM_SCRIPT="/home/sasi/linux-self-healing-system/scripts/send_telegram.sh"
 while read -r SERVICE
 
 do
@@ -20,8 +20,12 @@ do
 
 			echo "$(date '+%Y-%m-%d %H:%M:%S') - $SERVICE restarted successfully." >> "$LOGFILE"
 
+	"$TELEGRAM_SCRIPT" "[$HOSTNAME] $SERVICE restarted succesfully at $(date '+%Y-%m-%d %H:%M:%S')"
+
 		else
 			echo "$(date '+%Y-%m-%d %H:%M:%S') - Failed to restart $SERVICE." >> "$LOGFILE"
+
+	"$TELEGRAM_SCRIPT" "[$HOSTNAME] ALERT: Failed to restart $SERVICE at $(date '+%Y-%m-%d %H:%M:%S')"
 			
 	fi
 	fi

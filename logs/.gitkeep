@@ -1,0 +1,7 @@
+
+logs/*
+
+!logs/.gitkeep
+
+config/telegram.conf
+config/email.conf
