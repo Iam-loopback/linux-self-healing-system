@@ -31,3 +31,6 @@ do
 	fi
 
 done < "$CONFIG_FILE" 
+
+#Run disk monitoring
+#/home/sasi/linux-self-healing-system/scripts/disk_monitor.sh
